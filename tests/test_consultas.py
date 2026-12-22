@@ -63,8 +63,11 @@ def test_toda_consulta_responde(amostra, arquivo):
 
 
 @pytest.mark.skipif(not (banco.RAIZ / "dados/bruto/cmo_2025.parquet").exists(), reason="sem os dados completos")
-def test_2025_bate_com_o_percentual_publicado():
-    """S&P Global (maio de 2026), citando o ONS: 20,7% da geração eólica e solar cortada em 2025."""
+def test_2025_bate_com_os_numeros_publicados():
+    """S&P Global (maio de 2026), citando o ONS: 20,7% e 4,25 GW médios cortados em 2025."""
     con = banco.abrir()
-    pct = con.execute("select 100 * sum(corte_mwh) / sum(corte_mwh + geracao_mwh) from corte where year(inicio) = 2025").fetchone()[0]
+    pct, gw_medio = con.execute("""
+        select 100 * sum(corte_mwh) / sum(corte_mwh + geracao_mwh), sum(corte_mwh) / 8760 / 1000
+        from corte where year(inicio) = 2025""").fetchone()
     assert pct == pytest.approx(20.7, abs=0.05)
+    assert gw_medio == pytest.approx(4.25, abs=0.005)
