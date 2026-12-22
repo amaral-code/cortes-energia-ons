@@ -236,15 +236,15 @@ Pergunta: quanto o corte seria inflado se toda diferença entre referência e ge
 
 ## 11 receita da bateria
 
-Pergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias.
+Pergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias. O investimento máximo supõe juros de 10% ao ano e 15 anos de vida, antes da operação.
 
 [Código](bateria.py)
 
-| ano | dias_avaliados | dias_com_sobra_pct | ciclos_por_ano | preco_de_venda | receita_regra_rs_mil_por_mw | receita_otima_rs_mil_por_mw |
-|---|---|---|---|---|---|---|
-| 2024 | 12 | 33,3 | 94 | 162 | 61 | 82 |
-| 2025 | 12 | 66,7 | 229 | 240 | 220 | 278 |
-| 2026 | 12 | 58,3 | 213 | 229 | 195 | 230 |
+| ano | dias_avaliados | dias_com_sobra_pct | ciclos_por_ano | preco_de_venda | receita_regra_rs_mil_por_mw | receita_otima_rs_mil_por_mw | investimento_maximo_rs_por_kwh |
+|---|---|---|---|---|---|---|---|
+| 2024 | 12 | 33,3 | 94 | 162 | 61 | 82 | 116 |
+| 2025 | 12 | 66,7 | 229 | 240 | 220 | 278 | 418 |
+| 2026 | 12 | 58,3 | 213 | 229 | 195 | 230 | 370 |
 
 ## 12 saturação
 

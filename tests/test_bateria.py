@@ -54,3 +54,9 @@ def test_mais_bateria_aproveita_mais_e_cicla_menos(amostra):
     r = b.saturacao(amostra)
     assert r["sobra_aproveitada_pct"].is_monotonic_increasing
     assert r["ciclos_por_ano"].is_monotonic_decreasing
+
+
+def test_investimento_maximo_zera_o_valor_presente():
+    por_kwh = b.investimento_maximo_por_kwh(300_000)
+    valor_presente = sum(300_000 / (1 + b.JUROS) ** ano for ano in range(1, b.VIDA_ANOS + 1))
+    assert por_kwh * b.HORAS * 1000 == pytest.approx(valor_presente)

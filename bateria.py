@@ -18,6 +18,7 @@ HORAS = 4  # duração: 1 MW entrega 4 MWh
 EFICIENCIA = 0.85  # premissa: perde 15% entre carregar e descarregar
 INICIO_DESCARGA = 36  # meia hora 36 = 18h
 PASSO = 48  # meias horas por dia
+JUROS, VIDA_ANOS = 0.10, 15  # premissas para levar a receita anual a investimento
 
 
 def dias(con: duckdb.DuckDBPyConnection) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
@@ -72,6 +73,12 @@ def otimo_do_dia(sobra: np.ndarray, preco: np.ndarray, potencia: float) -> tuple
     return r.x[:n], r.x[n : 2 * n]
 
 
+def investimento_maximo_por_kwh(receita_anual_por_mw: float) -> float:
+    """R$ por kWh que a receita anual paga ao longo da vida, antes do custo de operação."""
+    fator = (1 - (1 + JUROS) ** -VIDA_ANOS) / JUROS
+    return receita_anual_por_mw * fator / (HORAS * 1000)
+
+
 def receita_por_ano(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     """Receita de 1 MW, pequena o bastante para não mexer no preço, levada para 365 dias."""
     indice, sobra, preco = dias(con)
@@ -88,14 +95,16 @@ def receita_por_ano(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
         }
     )
     g = t.groupby("ano").sum()
+    regra = 365 * g["regra"] / g["dias"]
     return pd.DataFrame(
         {
             "dias_avaliados": g["dias"],
             "dias_com_sobra_pct": (100 * g["dias_com_sobra"] / g["dias"]).round(1),
             "ciclos_por_ano": (365 * g["entregue"] / g["dias"] / HORAS).round().astype(int),
             "preco_de_venda": (g["regra"] / g["entregue"]).round().astype(int),
-            "receita_regra_rs_mil_por_mw": (365 * g["regra"] / g["dias"] / 1000).round().astype(int),
+            "receita_regra_rs_mil_por_mw": (regra / 1000).round().astype(int),
             "receita_otima_rs_mil_por_mw": (365 * g["otimo"] / g["dias"] / 1000).round().astype(int),
+            "investimento_maximo_rs_por_kwh": investimento_maximo_por_kwh(regra).round().astype(int),
         }
     ).reset_index()
 

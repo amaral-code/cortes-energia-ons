@@ -64,7 +64,7 @@ def gerar(amostra: bool) -> str:
         )
     partes.append(
         "## 11 receita da bateria\n\nPergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano "
-        "só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias.\n\n"
+        "só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias. O investimento máximo supõe juros de 10% ao ano e 15 anos de vida, antes da operação.\n\n"
         "[Código](bateria.py)\n\n" + de_pandas(bateria.receita_por_ano(con))
     )
     partes.append(
