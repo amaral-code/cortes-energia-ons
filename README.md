@@ -22,7 +22,7 @@ aproveite essa energia**.
 3. **Engenharia:** DuckDB lê 72 arquivos do ONS e monta o banco em cerca de
    5 segundos. São quatro checagens que param a carga, dez consultas em SQL e
    uma simulação de bateria (regra fixa contra programação linear).
-4. **Prova:** 36 testes, com arquivos escritos à mão, erros plantados e
+4. **Prova:** 38 testes, com arquivos escritos à mão, erros plantados e
    consultas refeitas em pandas. O corte de 2025 dá 20,7%, ou 4,25 GW médios,
    os mesmos dois números que
    a [S&P Global](https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/051126-brazil-renewable-energy-investments-stall-on-curtailment-woes)
@@ -61,15 +61,25 @@ cortada, teria vendido no fim do dia:
 |---|---|---|---|
 | 2024 | 80 | R$ 35 mil | R$ 48 mil |
 | 2025 | 228 | R$ 221 mil | R$ 293 mil |
-| 2026 | 302 | **R$ 299 mil** | R$ 348 mil |
+| 2026 | 302 | R$ 299 mil | R$ 348 mil |
 
-**R$ 299 mil por MW por ano é o limite do custo anual** (parcela do investimento
-mais operação). Com juros de 10% ao ano e 15 anos de vida, que são premissas,
-equivale a R$ 568 por kWh instalado, antes de descontar a operação e o desgaste.
-A simulação supõe que 85% da energia carregada volta para a rede.
+A receita anual é o limite do custo anual. Para virar investimento, falta dizer que
+anos vão se repetir:
+
+| Se os próximos 15 anos forem como | Receita por ano | Investimento máximo |
+|---|---|---|
+| 2024 | R$ 35 mil | R$ 67 por kWh |
+| **A média de 2024 a 2026** | **R$ 185 mil** | **R$ 351 por kWh** |
+| 2026 | R$ 299 mil | R$ 568 por kWh |
+
+**Eu usaria R$ 351 por kWh.** Pagar R$ 568 é apostar que o melhor ano da série se
+repete por 15 anos. A conta supõe juros de 10%, 15 anos de vida e 85% da energia
+carregada de volta à rede, antes de descontar operação e desgaste. Com juros de 8% ou
+12%, o valor vai a R$ 395 ou R$ 315.
 
 - **Regra simples basta para começar.** Encher quando há corte e vender a partir
-  das 18h captura 86% do teto em 2026.
+  das 18h captura 86% do teto em 2026. Começar às 17h ou às 17h30 daria quase o mesmo;
+  às 19h, 13% a menos.
 - **O negócio depende do ano.** A receita de 2024 não chegaria a um oitavo da de
   2026. Um contrato de longo prazo precisa olhar para isso.
 - **Não resolve sozinha.** Seriam 10 GW para aproveitar 55% da sobra do Nordeste.
@@ -126,7 +136,7 @@ python -m venv .venv
 .venv/bin/pip install -r requirements.txt   # Windows: .venv/Scripts/pip
 python extrair/ons.py                       # baixa 175 MB do ONS
 python banco.py                             # monta e confere (~5 s)
-pytest -q                                   # 36 testes
+pytest -q                                   # 38 testes
 python responder.py                         # regera RESPOSTAS.md (~20 s)
 python figuras.py                           # regera os gráficos
 ```

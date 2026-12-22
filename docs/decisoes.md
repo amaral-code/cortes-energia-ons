@@ -58,11 +58,19 @@ A conversão para R$ por kWh usa juros de 10% e 15 anos, identificados como
 premissas. A simulação supõe eficiência de 85%: de cada 100 MWh carregados, 85
 voltam para a rede.
 
+**Que anos se repetem?** A primeira versão destacava só 2026, o melhor ano da série, e
+isso inflava a resposta: R$ 568 por kWh. O resultado principal agora usa a média de 2024
+a 2026, R$ 351, com os extremos ao lado.
+
+**Custo:** são só três anos, e a tendência é de alta. A média pode ser conservadora se a
+sobra continuar crescendo.
+
 ## 7. Regra fixa como resultado principal, ótimo como teto
 
 O ótimo conhece os preços do dia inteiro antes de acontecerem. Divulgar só ele
 seria prometer o que ninguém consegue. A regra fixa não prevê nada e poderia ser
-operada amanhã. A distância entre os dois é o valor máximo de um bom modelo de
+operada amanhã. O início às 18h foi escolha minha: entre 17h e 18h a receita de 2026 muda
+menos de 1%. A distância entre os dois é o valor máximo de um bom modelo de
 previsão.
 
 A bateria começa e termina o dia vazia. Isso simplifica e é conservador: na

@@ -68,7 +68,10 @@ em 2025 e R$ 35 mil em 2024.
   modelo sofisticado poderia acrescentar à regra simples.
 - Os primeiros 5 GW fazem 289 ciclos por ano. Com 20 GW, a frota toda faz 193.
 
-**Recomendação:** começar pequeno, perto dos pontos de conexão mais cortados,
+- O investimento máximo vai de R$ 67 por kWh, se todo ano for como 2024, a R$ 568, se for
+  como 2026. Na média dos três anos, R$ 351.
+
+**Recomendação:** usar R$ 351 por kWh como teto, antes da operação. Começar pequeno, perto dos pontos de conexão mais cortados,
 com a regra fixa. Assinar contrato longo só com alguma proteção contra um ano
 como 2024.
 
