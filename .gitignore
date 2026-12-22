@@ -2,7 +2,7 @@
 __pycache__/
 .pytest_cache/
 .ruff_cache/
-# arquivos do ONS (230 MB): extrair/ons.py baixa de novo
+# arquivos do ONS (175 MB): extrair/ons.py baixa de novo
 dados/bruto/
 *.duckdb
 *.duckdb.wal

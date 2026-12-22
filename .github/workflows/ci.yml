@@ -25,7 +25,7 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      # os testes com a série completa (230 MB) são pulados aqui
+      # os testes com a série completa (175 MB) são pulados aqui
       - run: pytest -q -rs
       # as respostas da amostra precisam ser as que o código produz hoje
       - run: python responder.py --amostra && git diff --exit-code RESPOSTAS_AMOSTRA.md

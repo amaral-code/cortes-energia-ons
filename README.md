@@ -118,12 +118,12 @@ flowchart LR
 
 ## Como rodar
 
-Precisa de Python 3.13 e uns 250 MB de disco.
+Precisa de Python 3.13 e uns 200 MB de disco para os dados.
 
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt   # Windows: .venv/Scripts/pip
-python extrair/ons.py                       # baixa 230 MB do ONS
+python extrair/ons.py                       # baixa 175 MB do ONS
 python banco.py                             # monta e confere (~5 s)
 pytest -q                                   # 36 testes
 python responder.py                         # regera RESPOSTAS.md (~20 s)

@@ -76,6 +76,6 @@ energia. Modelar o preço exigiria simular o sistema inteiro.
 Lê parquet direto, faz janelas sobre 11 milhões de linhas em segundos e roda no CI
 sem servidor.
 
-**Como o CI testa sem os 230 MB?**
+**Como o CI testa sem os 175 MB?**
 Com a amostra que está no repositório. Ele regera `RESPOSTAS_AMOSTRA.md` e falha
 se o arquivo mudar.

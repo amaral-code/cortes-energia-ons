@@ -34,7 +34,7 @@ planted errors and queries recomputed in pandas.
 
 ```bash
 pip install -r requirements.txt
-python extrair/ons.py     # downloads 230 MB
+python extrair/ons.py     # downloads 175 MB
 python responder.py
 pytest -q
 ```
