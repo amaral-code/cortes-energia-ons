@@ -49,10 +49,18 @@ def ler_versoes() -> dict[str, dict]:
         return {linha["arquivo"]: linha for linha in csv.DictReader(f)}
 
 
-def baixar(nome: str, caminho: str, conhecida: dict | None) -> dict:
+def mes_corrente(nome: str, hoje: date) -> bool:
+    return nome.endswith((f"_{hoje:%Y_%m}.parquet", f"cmo_{hoje:%Y}.parquet"))
+
+
+def baixar(nome: str, caminho: str, conhecida: dict | None, hoje: date) -> dict | None:
     url = f"{SERVIDOR}/{caminho}"
     destino = BRUTO / nome
     cabeca = requests.head(url, timeout=60)
+    # no começo do mês (ou do ano) o ONS ainda não publicou o arquivo novo
+    if cabeca.status_code in (403, 404) and mes_corrente(nome, hoje):
+        print(f"ainda não publicado: {nome}")
+        return None
     cabeca.raise_for_status()
     etag = cabeca.headers["ETag"].strip('"')
     if not (destino.exists() and conhecida and conhecida["etag"] == etag):
@@ -75,10 +83,11 @@ def main() -> None:
     inicio = date.fromisoformat(sys.argv[1] + "-01") if len(sys.argv) > 1 else INICIO
     BRUTO.mkdir(parents=True, exist_ok=True)
     versoes = ler_versoes()
-    lista = arquivos(inicio, date.today())
+    hoje = date.today()
+    lista = arquivos(inicio, hoje)
     with ThreadPoolExecutor(4) as fila:
-        novas = fila.map(lambda item: baixar(*item, versoes.get(item[0])), lista.items())
-        versoes.update({v["arquivo"]: v for v in novas})
+        novas = fila.map(lambda item: baixar(*item, versoes.get(item[0]), hoje), lista.items())
+        versoes.update({v["arquivo"]: v for v in novas if v})
     with VERSOES.open("w", encoding="utf-8", newline="") as f:
         saida = csv.DictWriter(f, ["arquivo", "publicado_em", "bytes", "etag"], lineterminator="\n")
         saida.writeheader()
