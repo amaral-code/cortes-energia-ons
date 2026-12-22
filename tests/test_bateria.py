@@ -1,0 +1,56 @@
+import numpy as np
+import pytest
+
+import bateria as b
+
+
+@pytest.fixture
+def dia_tipico():
+    sobra, preco = np.zeros(48), np.full(48, 100.0)
+    sobra[16:28] = 1000  # das 8h às 14h
+    preco[36:42] = 300  # das 18h às 21h
+    return sobra, preco
+
+
+def test_regra_fixa_conferida_a_mao(dia_tipico):
+    carga, descarga = b.regra_fixa(dia_tipico[0][None], 1.0)
+    # 6 h de sobra a 1 MW enchem a bateria: 4 MWh entregues exigem 4 / 0,85 de carga
+    assert carga.sum() == pytest.approx(4 / 0.85)
+    assert descarga.sum() == pytest.approx(4)
+    assert descarga[0, 36:44] == pytest.approx(np.full(8, 0.5))
+
+
+def test_pouca_sobra_enche_so_uma_parte():
+    sobra = np.zeros((1, 48))
+    sobra[0, 20] = 0.3
+    assert b.regra_fixa(sobra, 1.0)[1].sum() == pytest.approx(0.3 * 0.85)
+
+
+def test_nunca_carrega_mais_do_que_a_sobra_nem_do_que_a_potencia():
+    sobra = np.random.default_rng(0).exponential(0.4, (50, 48))
+    carga, descarga = b.regra_fixa(sobra, 1.0)
+    assert (carga <= np.minimum(sobra, 0.5) + 1e-9).all()
+    assert (descarga <= 0.5 + 1e-9).all()
+    assert (np.cumsum(b.EFICIENCIA * carga - descarga, axis=1) >= -1e-9).all()
+
+
+def test_otimo_respeita_a_fisica_e_ganha_da_regra(dia_tipico):
+    sobra, preco = dia_tipico
+    carga, descarga = b.otimo_do_dia(sobra, preco, 1.0)
+    energia = np.cumsum(b.EFICIENCIA * carga - descarga)
+    assert energia.min() > -1e-6 and energia.max() < b.HORAS + 1e-6
+    assert (carga + descarga).max() <= 0.5 + 1e-6
+    regra = (b.regra_fixa(sobra[None], 1.0)[1][0] * preco).sum()
+    # 3 h a R$ 300 e o resto da bateria a R$ 100, mais o que carrega e vende cedo
+    assert (descarga * preco).sum() >= regra
+
+
+def test_otimo_nunca_perde_na_amostra(amostra):
+    r = b.receita_por_ano(amostra)
+    assert (r["receita_otima_rs_mil_por_mw"] >= r["receita_regra_rs_mil_por_mw"]).all()
+
+
+def test_mais_bateria_aproveita_mais_e_cicla_menos(amostra):
+    r = b.saturacao(amostra)
+    assert r["sobra_aproveitada_pct"].is_monotonic_increasing
+    assert r["ciclos_por_ano"].is_monotonic_decreasing
