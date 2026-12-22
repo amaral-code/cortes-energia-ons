@@ -67,11 +67,11 @@ em 2025 e R$ 35 mil em 2024.
 - Prever o preço com perfeição somaria 16% à receita de 2026. É o máximo que um
   modelo sofisticado poderia acrescentar à regra simples.
 - Os primeiros 5 GW fazem 289 ciclos por ano. Com 20 GW, a frota toda faz 193.
+- Em 2024, os 10% melhores dias trouxeram 97% da receita. Em 2025 e 2026, 26% e 33%.
+- O investimento máximo vai de R$ 51 por kWh, se todo ano for como 2024, a R$ 435, se for
+  como 2026. Na média dos três anos, R$ 269.
 
-- O investimento máximo vai de R$ 67 por kWh, se todo ano for como 2024, a R$ 568, se for
-  como 2026. Na média dos três anos, R$ 351.
-
-**Recomendação:** usar R$ 351 por kWh como teto, antes da operação. Começar pequeno, perto dos pontos de conexão mais cortados,
+**Recomendação:** usar R$ 269 por kWh como teto, já com operação de 4% ao ano. Começar pequeno, perto dos pontos de conexão mais cortados,
 com a regra fixa. Assinar contrato longo só com alguma proteção contra um ano
 como 2024.
 
@@ -79,8 +79,8 @@ como 2024.
 
 - **A bateria não mexe no preço.** Vale para poucos MW. Com muitos GW, o preço das
   18h cairia, e por isso a tabela de saturação mostra só energia, não receita.
-- **A bateria não envelhece na conta.** A perda de capacidade com o uso não entra,
-  então o investimento máximo por kWh é um limite otimista.
+- **O custo de operação é dos Estados Unidos.** Os 4% ao ano do NREL já pagam a reposição da
+  capacidade perdida. Com 2,5%, o limite seria R$ 295. Com 4% e mais 2% de desgaste ao ano, R$ 243.
 - **CMO não é o preço de liquidação.** O PLD tem piso e teto. O CMO mostra o
   valor econômico, não a receita contábil.
 - **A bateria é avaliada no Nordeste como um todo.** Limites dentro da região

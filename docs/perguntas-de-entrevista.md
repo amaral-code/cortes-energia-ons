@@ -18,7 +18,7 @@ que o sistema deixou de economizar. O gerador olha a receita que deixou de
 receber. Ver as [conclusões](conclusoes.md#3-prejuízo-do-gerador-não-é-prejuízo-do-sistema).
 
 **Você investiria em uma bateria?**
-Só se ela custar menos de R$ 351 por kWh, antes da operação. É o que a média de 2024 a
+Só se ela custar menos de R$ 269 por kWh, já com a operação na conta. É o que a média de 2024 a
 2026 paga. Em 2026 a bateria renderia R$ 299 mil por MW, mas em 2024, só R$ 35 mil, e não
 dá para contar com o melhor ano por 15 anos.
 

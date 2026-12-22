@@ -60,7 +60,12 @@ voltam para a rede.
 
 **Que anos se repetem?** A primeira versão destacava só 2026, o melhor ano da série, e
 isso inflava a resposta: R$ 568 por kWh. O resultado principal agora usa a média de 2024
-a 2026, R$ 351, com os extremos ao lado.
+a 2026, com os extremos ao lado.
+
+**E a operação?** A segunda versão dizia R$ 351 "antes da operação". A ressalva estava lá, mas o número que
+circula é o do destaque, e ele era otimista. Agora a conta desconta 4% do investimento por ano, valor do
+[NREL](https://atb.nlr.gov/electricity/2025/utility-scale_battery_storage) que já inclui repor a capacidade
+perdida, e o limite cai para R$ 269. Por isso o desgaste não é descontado de novo: seria contar duas vezes.
 
 **Custo:** são só três anos, e a tendência é de alta. A média pode ser conservadora se a
 sobra continuar crescendo.
