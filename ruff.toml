@@ -1,0 +1,10 @@
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", "dados"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B905"]
+
+[lint.isort]
+known-first-party = ["banco", "bateria", "responder", "figuras", "ons", "amostra"]
