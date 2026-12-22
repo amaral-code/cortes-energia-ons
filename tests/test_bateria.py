@@ -60,3 +60,21 @@ def test_investimento_maximo_zera_o_valor_presente():
     por_kwh = b.investimento_maximo_por_kwh(300_000)
     valor_presente = sum(300_000 / (1 + b.JUROS) ** ano for ano in range(1, b.VIDA_ANOS + 1))
     assert por_kwh * b.HORAS * 1000 == pytest.approx(valor_presente)
+
+
+def test_cenarios_usam_a_media_dos_anos_escolhidos(amostra):
+    c = b.cenarios(amostra).set_index("cenario")
+    anos = b.receita_por_ano(amostra).set_index("ano")["receita_regra_rs_mil_por_mw"]
+    assert c.loc["média de 2024 a 2026", "receita_rs_mil_por_mw"] == pytest.approx(anos.mean(), abs=1)
+    assert c.loc["todo ano como 2026", "receita_rs_mil_por_mw"] == anos[2026]
+    # juros maiores sempre baixam o que dá para pagar
+    assert (c["rs_por_kwh_juros_8"] > c["rs_por_kwh_juros_10"]).all()
+    assert (c["rs_por_kwh_juros_10"] > c["rs_por_kwh_juros_12"]).all()
+
+
+def test_vender_antes_da_sobra_acabar_perde_carga():
+    """Sobra só às 17h30 (passo 35): quem começa a vender às 17h não carrega nada."""
+    sobra = np.zeros((1, 48))
+    sobra[0, 35] = 0.4
+    assert b.regra_fixa(sobra, 1.0, 34)[1].sum() == 0
+    assert b.regra_fixa(sobra, 1.0, 36)[1].sum() == pytest.approx(0.4 * 0.85)

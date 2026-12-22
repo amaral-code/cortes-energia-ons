@@ -39,13 +39,15 @@ def dias(con: duckdb.DuckDBPyConnection) -> tuple[pd.DatetimeIndex, np.ndarray, 
     return indice, df["mwh"].to_numpy().reshape(-1, PASSO), df["cmo"].to_numpy().reshape(-1, PASSO)
 
 
-def regra_fixa(sobra: np.ndarray, potencia: float) -> tuple[np.ndarray, np.ndarray]:
+def regra_fixa(
+    sobra: np.ndarray, potencia: float, inicio_descarga: int = INICIO_DESCARGA
+) -> tuple[np.ndarray, np.ndarray]:
     """Carga e descarga (MWh por meia hora) de cada dia. A bateria começa e termina vazia."""
     limite, capacidade = potencia / 2, potencia * HORAS
     carga, descarga = np.zeros_like(sobra), np.zeros_like(sobra)
     energia = np.zeros(len(sobra))
     for t in range(PASSO):
-        if t < INICIO_DESCARGA:
+        if t < inicio_descarga:
             espaco = (capacidade - energia) / EFICIENCIA
             carga[:, t] = np.minimum(np.minimum(sobra[:, t], limite), espaco)
             energia += EFICIENCIA * carga[:, t]
@@ -73,9 +75,9 @@ def otimo_do_dia(sobra: np.ndarray, preco: np.ndarray, potencia: float) -> tuple
     return r.x[:n], r.x[n : 2 * n]
 
 
-def investimento_maximo_por_kwh(receita_anual_por_mw: float) -> float:
+def investimento_maximo_por_kwh(receita_anual_por_mw: float, juros: float = JUROS) -> float:
     """R$ por kWh que a receita anual paga ao longo da vida, antes do custo de operação."""
-    fator = (1 - (1 + JUROS) ** -VIDA_ANOS) / JUROS
+    fator = (1 - (1 + juros) ** -VIDA_ANOS) / juros
     return receita_anual_por_mw * fator / (HORAS * 1000)
 
 
@@ -107,6 +109,32 @@ def receita_por_ano(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
             "investimento_maximo_rs_por_kwh": investimento_maximo_por_kwh(regra).round().astype(int),
         }
     ).reset_index()
+
+
+def cenarios(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    """Investimento máximo conforme os anos que o investidor supõe que vão se repetir."""
+    indice, sobra, preco = dias(con)
+    por_dia = pd.Series((regra_fixa(sobra, 1.0)[1] * preco).sum(axis=1), index=indice)
+    por_ano = 365 * por_dia.groupby(por_dia.index.year).mean()
+    linhas = []
+    for nome, anos in (("todo ano como 2024", [2024]), ("média de 2024 a 2026", [2024, 2025, 2026]),
+                       ("média de 2025 e 2026", [2025, 2026]), ("todo ano como 2026", [2026])):  # fmt: skip
+        receita = por_ano[anos].mean()
+        kwh = {f"rs_por_kwh_juros_{j:.0%}".rstrip("%"): round(investimento_maximo_por_kwh(receita, j)) for j in (0.08, 0.10, 0.12)}
+        linhas.append({"cenario": nome, "receita_rs_mil_por_mw": round(receita / 1000), **kwh})
+    return pd.DataFrame(linhas)
+
+
+def horario_de_venda(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    """A receita da regra fixa se a venda começasse em outra hora. As 18h foram escolha minha."""
+    indice, sobra, preco = dias(con)
+    linhas = []
+    for passo in (34, 35, 36, 37, 38):
+        por_dia = pd.Series((regra_fixa(sobra, 1.0, passo)[1] * preco).sum(axis=1), index=indice)
+        por_ano = (365 * por_dia.groupby(por_dia.index.year).mean() / 1000).round().astype(int)
+        hora = f"{passo // 2}h" + ("30" if passo % 2 else "")
+        linhas.append({"venda_a_partir_de": hora, **{f"rs_mil_por_mw_{ano}": int(v) for ano, v in por_ano.items()}})
+    return pd.DataFrame(linhas)
 
 
 def saturacao(con: duckdb.DuckDBPyConnection, ano: int = 2026) -> pd.DataFrame:
