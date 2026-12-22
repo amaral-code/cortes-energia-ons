@@ -19,6 +19,8 @@ EFICIENCIA = 0.85  # premissa: perde 15% entre carregar e descarregar
 INICIO_DESCARGA = 36  # meia hora 36 = 18h
 PASSO = 48  # meias horas por dia
 JUROS, VIDA_ANOS = 0.10, 15  # premissas para levar a receita anual a investimento
+# parte do investimento gasta por ano com operação e reposição de capacidade (NREL, ATB 2025)
+OPERACAO = 0.04
 
 
 def dias(con: duckdb.DuckDBPyConnection) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
@@ -75,10 +77,17 @@ def otimo_do_dia(sobra: np.ndarray, preco: np.ndarray, potencia: float) -> tuple
     return r.x[:n], r.x[n : 2 * n]
 
 
-def investimento_maximo_por_kwh(receita_anual_por_mw: float, juros: float = JUROS) -> float:
-    """R$ por kWh que a receita anual paga ao longo da vida, antes do custo de operação."""
-    fator = (1 - (1 + juros) ** -VIDA_ANOS) / juros
-    return receita_anual_por_mw * fator / (HORAS * 1000)
+def investimento_maximo_por_kwh(
+    receita_anual_por_mw: float, juros: float = JUROS, operacao: float = OPERACAO, desgaste: float = 0.0
+) -> float:
+    """R$ por kWh que a receita paga ao longo da vida, já descontada a operação.
+
+    A operação é uma parte do próprio investimento, por isso divide em vez de subtrair:
+    investimento x (1 + operação x fator) = valor presente da receita.
+    """
+    desconto = (1 + juros) ** -np.arange(1.0, VIDA_ANOS + 1)
+    capacidade = (1 - desgaste) ** np.arange(VIDA_ANOS)
+    return receita_anual_por_mw * (capacidade * desconto).sum() / (1 + operacao * desconto.sum()) / (HORAS * 1000)
 
 
 def receita_por_ano(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
@@ -121,7 +130,40 @@ def cenarios(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
                        ("média de 2025 e 2026", [2025, 2026]), ("todo ano como 2026", [2026])):  # fmt: skip
         receita = por_ano[anos].mean()
         kwh = {f"rs_por_kwh_juros_{j:.0%}".rstrip("%"): round(investimento_maximo_por_kwh(receita, j)) for j in (0.08, 0.10, 0.12)}
-        linhas.append({"cenario": nome, "receita_rs_mil_por_mw": round(receita / 1000), **kwh})
+        bruto = round(investimento_maximo_por_kwh(receita, operacao=0))
+        linhas.append({"cenario": nome, "receita_rs_mil_por_mw": round(receita / 1000), **kwh, "rs_por_kwh_sem_operacao": bruto})
+    return pd.DataFrame(linhas)
+
+
+def receita_diaria(con: duckdb.DuckDBPyConnection) -> pd.Series:
+    """Receita da regra fixa em cada dia, em R$ por MW."""
+    indice, sobra, preco = dias(con)
+    return pd.Series((regra_fixa(sobra, 1.0)[1] * preco).sum(axis=1), index=indice)
+
+
+def custos(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    """Quanto o investimento máximo cai com cada hipótese de operação e desgaste. Média dos anos da série."""
+    por_dia = receita_diaria(con)
+    receita = 365 * por_dia.groupby(por_dia.index.year).mean().mean()
+    casos = {
+        "sem operação nem desgaste": (0, 0),
+        "operação de 2,5% ao ano": (0.025, 0),
+        "operação de 4% ao ano (usada)": (OPERACAO, 0),
+        "operação de 2% e desgaste de 2% ao ano": (0.02, 0.02),
+        "operação de 4% e desgaste de 2% ao ano": (OPERACAO, 0.02),
+    }
+    return pd.DataFrame(
+        [{"hipotese": n, "investimento_maximo_rs_por_kwh": round(investimento_maximo_por_kwh(receita, JUROS, o, d))} for n, (o, d) in casos.items()]
+    )
+
+
+def concentracao(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    """A receita do ano vem de muitos dias ou de poucos dias de preço alto?"""
+    linhas = []
+    for ano, dia in receita_diaria(con).groupby(lambda d: d.year):
+        dia = dia.sort_values(ascending=False)
+        melhores = dia.head(max(1, len(dia) // 10)).sum()
+        linhas.append({"ano": ano, "dias_com_receita": int((dia > 0).sum()), "dos_10_pct_melhores_dias_pct": round(100 * melhores / dia.sum())})
     return pd.DataFrame(linhas)
 
 

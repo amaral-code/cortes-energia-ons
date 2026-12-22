@@ -58,8 +58,23 @@ def test_mais_bateria_aproveita_mais_e_cicla_menos(amostra):
 
 def test_investimento_maximo_zera_o_valor_presente():
     por_kwh = b.investimento_maximo_por_kwh(300_000)
-    valor_presente = sum(300_000 / (1 + b.JUROS) ** ano for ano in range(1, b.VIDA_ANOS + 1))
+    investimento = por_kwh * b.HORAS * 1000
+    sobra_no_ano = 300_000 - b.OPERACAO * investimento
+    assert sum(sobra_no_ano / (1 + b.JUROS) ** ano for ano in range(1, b.VIDA_ANOS + 1)) == pytest.approx(investimento)
+
+
+def test_desgaste_reduz_a_receita_ano_a_ano():
+    por_kwh = b.investimento_maximo_por_kwh(300_000, operacao=0, desgaste=0.02)
+    valor_presente = sum(300_000 * 0.98 ** (ano - 1) / 1.1**ano for ano in range(1, 16))
     assert por_kwh * b.HORAS * 1000 == pytest.approx(valor_presente)
+
+
+def test_custo_maior_sempre_baixa_o_que_da_para_pagar(amostra):
+    c = b.custos(amostra).set_index("hipotese")["investimento_maximo_rs_por_kwh"]
+    assert c["sem operação nem desgaste"] > c["operação de 2,5% ao ano"] > c["operação de 4% ao ano (usada)"]
+    assert c["operação de 4% ao ano (usada)"] > c["operação de 4% e desgaste de 2% ao ano"]
+    # o caso usado é o mesmo da tabela de cenários
+    assert c["operação de 4% ao ano (usada)"] == b.cenarios(amostra).set_index("cenario").loc["média de 2024 a 2026", "rs_por_kwh_juros_10"]
 
 
 def test_cenarios_usam_a_media_dos_anos_escolhidos(amostra):
