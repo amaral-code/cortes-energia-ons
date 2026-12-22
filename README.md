@@ -65,7 +65,8 @@ cortada, teria vendido no fim do dia:
 
 **R$ 299 mil por MW por ano é o limite do custo anual** (parcela do investimento
 mais operação). Com juros de 10% ao ano e 15 anos de vida, que são premissas,
-equivale a R$ 568 por kWh instalado, antes de descontar a operação.
+equivale a R$ 568 por kWh instalado, antes de descontar a operação e o desgaste.
+A simulação supõe que 85% da energia carregada volta para a rede.
 
 - **Regra simples basta para começar.** Encher quando há corte e vender a partir
   das 18h captura 86% do teto em 2026.

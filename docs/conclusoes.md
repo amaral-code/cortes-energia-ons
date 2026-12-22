@@ -76,6 +76,8 @@ como 2024.
 
 - **A bateria não mexe no preço.** Vale para poucos MW. Com muitos GW, o preço das
   18h cairia, e por isso a tabela de saturação mostra só energia, não receita.
+- **A bateria não envelhece na conta.** A perda de capacidade com o uso não entra,
+  então o investimento máximo por kWh é um limite otimista.
 - **CMO não é o preço de liquidação.** O PLD tem piso e teto. O CMO mostra o
   valor econômico, não a receita contábil.
 - **A bateria é avaliada no Nordeste como um todo.** Limites dentro da região

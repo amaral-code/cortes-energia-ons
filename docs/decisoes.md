@@ -55,7 +55,8 @@ uma resposta com prazo de validade. A receita por MW é o limite do custo anual:
 quem tem a cotação compara e decide.
 
 A conversão para R$ por kWh usa juros de 10% e 15 anos, identificados como
-premissas.
+premissas. A simulação supõe eficiência de 85%: de cada 100 MWh carregados, 85
+voltam para a rede.
 
 ## 7. Regra fixa como resultado principal, ótimo como teto
 
