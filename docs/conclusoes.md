@@ -35,7 +35,7 @@ subestima o risco pela metade.
 A energia cortada em 2026 valia R$ 1,7 bilhão pelo custo marginal (CMO) da hora
 do corte, em média R$ 45 por MWh. E 69% dela foi cortada com CMO abaixo de R$ 1.
 
-Uma estimativa do setor, [citada pela NeoFeed](https://neofeed.com.br/negocios/brasil-desperdica-20-de-sua-energia-renovavel-e-gera-prejuizos-bilionarios-a-empresas-do-setor-eletrico/),
+A consultoria Volt Robotics, [segundo a Agência iNFRA](https://agenciainfra.com/blog/agentes-tem-prejuizo-de-r-65-bi-por-curtailment-em-2025-diz-estudo/),
 fala em R$ 6,5 bilhões para 2025, e a conta deste projeto
 para aquele ano dá R$ 3,2 bilhões. As duas podem estar certas, porque medem
 coisas diferentes: o que o gerador deixa de receber e o que o sistema deixou de

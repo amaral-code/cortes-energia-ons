@@ -26,8 +26,9 @@ R$ 35 mil.
 
 **Como você sabe que o número está certo?**
 Por três caminhos. A checagem `q02` refaz a apuração do ONS em todas as linhas. Os
-testes recalculam consultas em pandas, sem passar pelo meu SQL. E o total de 2025
-dá 20,7%, o mesmo valor publicado pela S&P Global citando o ONS.
+testes recalculam consultas em pandas, sem passar pelo meu SQL. E o corte de 2025
+dá 20,7% e 4,25 GW médios, os mesmos valores publicados pela S&P Global citando o
+ONS.
 
 **Qual foi o seu maior erro?**
 Usar a coluna "referência final" por causa do nome. O corte de 2025 ficava 2,8%

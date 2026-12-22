@@ -22,8 +22,9 @@ aproveite essa energia**.
 3. **Engenharia:** DuckDB lê 72 arquivos do ONS e monta o banco em cerca de
    5 segundos. São quatro checagens que param a carga, dez consultas em SQL e
    uma simulação de bateria (regra fixa contra programação linear).
-4. **Prova:** 33 testes, com arquivos escritos à mão, erros plantados e as
-   consultas refeitas em pandas. O total de 2025 dá 20,7%, igual ao número que
+4. **Prova:** 36 testes, com arquivos escritos à mão, erros plantados e
+   consultas refeitas em pandas. O corte de 2025 dá 20,7%, ou 4,25 GW médios,
+   os mesmos dois números que
    a [S&P Global](https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/051126-brazil-renewable-energy-investments-stall-on-curtailment-woes)
    publicou citando o ONS.
 5. **O que deu errado:** a base tem duas colunas de "geração de referência", e
@@ -64,7 +65,7 @@ cortada, teria vendido no fim do dia:
 
 **R$ 299 mil por MW por ano é o limite do custo anual** (parcela do investimento
 mais operação). Com juros de 10% ao ano e 15 anos de vida, que são premissas,
-equivale a cerca de R$ 570 por kWh instalado, antes de descontar a operação.
+equivale a R$ 568 por kWh instalado, antes de descontar a operação.
 
 - **Regra simples basta para começar.** Encher quando há corte e vender a partir
   das 18h captura 86% do teto em 2026.
@@ -124,7 +125,7 @@ python -m venv .venv
 .venv/bin/pip install -r requirements.txt   # Windows: .venv/Scripts/pip
 python extrair/ons.py                       # baixa 230 MB do ONS
 python banco.py                             # monta e confere (~5 s)
-pytest -q                                   # 33 testes
+pytest -q                                   # 36 testes
 python responder.py                         # regera RESPOSTAS.md (~20 s)
 python figuras.py                           # regera os gráficos
 ```

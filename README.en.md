@@ -11,8 +11,8 @@ that uses that energy**.
 ## Findings
 
 - **21.6% of potential wind and solar output was curtailed in 2026** (38.3 TWh,
-  through December 20). The 2025 figure, 20.7%, matches the one published by S&P
-  Global citing ONS.
+  through December 20). The 2025 figures, 20.7% and 4.25 average GW, match the ones
+  published by S&P Global citing ONS.
 - **The cause changed.** From April to November 2024, 40% of solar curtailment
   was due to energy surplus. In the same months of 2026 it was 91%, which new
   transmission lines alone do not fix.
@@ -29,7 +29,7 @@ that uses that energy**.
 DuckDB reads 72 source files and builds the database in about 5 seconds. Four
 checks stop the load if the data is wrong. Ten SQL queries and a battery
 simulation (fixed rule versus linear programming) write
-[RESPOSTAS.md](RESPOSTAS.md). There are 33 tests, including hand-written files,
+[RESPOSTAS.md](RESPOSTAS.md). There are 36 tests, including hand-written files,
 planted errors and queries recomputed in pandas.
 
 ```bash
