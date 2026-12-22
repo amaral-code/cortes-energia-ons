@@ -23,7 +23,7 @@ Pergunta: quanto da energia eólica e solar foi cortada em cada mês? Por que im
 
 [SQL](consultas/01_corte_mensal.sql)
 
-| mes | eolica_gwh | solar_gwh | eolica_pct | solar_pct |
+| mês | eólica (GWh) | solar (GWh) | eólica (%) | solar (%) |
 |---|---|---|---|---|
 | 2024-01 | 0 |  | 0,0 |  |
 | 2024-02 | 6 |  | 4,2 |  |
@@ -68,7 +68,7 @@ Pergunta: o corte está crescendo, e por qual motivo? Por que importa: linha de 
 
 [SQL](consultas/02_ano_a_ano.sql)
 
-| fonte | ano | corte_twh | corte_pct | sobra_de_energia_pct | confiabilidade_pct | rede_indisponivel_pct |
+| fonte | ano | corte (TWh) | corte (%) | sobra de energia (%) | confiabilidade (%) | rede indisponível (%) |
 |---|---|---|---|---|---|---|
 | eólica | 2024 | 0,3 | 10,8 | 28,9 | 59,8 | 11,3 |
 | eólica | 2025 | 0,9 | 25,4 | 60,4 | 34,2 | 5,4 |
@@ -83,7 +83,7 @@ Pergunta: o corte cresceu porque há mais usinas e vento, ou porque cada MWh cor
 
 [SQL](consultas/03_decomposicao.sql)
 
-| fonte | periodo | variacao_twh | efeito_volume_twh | efeito_risco_twh |
+| fonte | período | variação (TWh) | efeito volume (TWh) | efeito risco (TWh) |
 |---|---|---|---|---|
 | eólica | 2024 para 2025 | 0,57 | 0,08 | 0,49 |
 | eólica | 2025 para 2026 | -0,33 | -0,13 | -0,19 |
@@ -96,7 +96,7 @@ Pergunta: em que hora a energia é jogada fora, e quanto ela valeria mais tarde?
 
 [SQL](consultas/04_por_hora.sql)
 
-| hora | eolica_gwh | solar_gwh | sobra_de_energia_pct | cmo_nordeste |
+| hora | eólica (GWh) | solar (GWh) | sobra de energia (%) | CMO do Nordeste (R$/MWh) |
 |---|---|---|---|---|
 | 0 | 13 | 0 |  | 180 |
 | 1 | 11 | 0 |  | 161 |
@@ -129,7 +129,7 @@ Pergunta: onde o corte pesa mais? Por que importa: define onde um projeto novo n
 
 [SQL](consultas/05_por_estado.sql)
 
-| uf | fonte | corte_gwh | corte_pct | participacao_pct |
+| UF | fonte | corte (GWh) | corte (%) | participação (%) |
 |---|---|---|---|---|
 | RN | eólica | 298 | 26,5 | 24,6 |
 | BA | eólica | 277 | 17,8 | 22,9 |
@@ -153,7 +153,7 @@ Pergunta: o corte está espalhado ou preso em poucos pontos da rede? Por que imp
 
 [SQL](consultas/06_concentracao.sql)
 
-| posicao | nome | uf | usinas | corte_gwh | participacao_pct | acumulado_pct |
+| posição | nome | UF | usinas | corte (GWh) | participação (%) | acumulado (%) |
 |---|---|---|---|---|---|---|
 | 1 | J. CAMARA III - 500 kV (A) | RN | 11 | 54 | 4,4 | 4,4 |
 | 2 | JANAUBA 3500kVA | MG | 2 | 52 | 4,3 | 8,7 |
@@ -174,7 +174,7 @@ Pergunta: algum operador é mais cortado do que os vizinhos na mesma situação?
 
 [SQL](consultas/07_operadores.sql)
 
-| operador | potencial_gwh | corte_pct | esperado_pct | excesso_pp |
+| operador | potencial (GWh) | corte (%) | esperado (%) | excesso (p.p.) |
 |---|---|---|---|---|
 | CPFL ENERGIAS | 122 | 30,0 | 27,0 | 3,0 |
 | CGN BRASIL | 159 | 22,5 | 19,6 | 2,9 |
@@ -204,7 +204,7 @@ Pergunta: quanto vale a energia cortada? Por que importa: o gerador pode perder 
 
 [SQL](consultas/08_valor.sql)
 
-| ano | corte_twh | com_cmo_pct | valor_no_cmo_rs_bi | cmo_na_hora_do_corte | cortado_com_cmo_quase_zero_pct |
+| ano | corte (TWh) | com CMO (%) | valor no CMO (R$ bi) | CMO na hora do corte (R$/MWh) | cortado com CMO quase zero (%) |
 |---|---|---|---|---|---|
 | 2024 | 0,5 | 100,0 | 0,04 | 85 | 36,3 |
 | 2025 | 1,3 | 100,0 | 0,11 | 85 | 43,7 |
@@ -216,7 +216,7 @@ Pergunta: que parte do corte segue para o cálculo de ressarcimento? Por que imp
 
 [SQL](consultas/09_ressarcimento.sql)
 
-| ano | corte_gwh | rel_gwh | rel_apos_regras_gwh | parcela_do_corte_pct |
+| ano | corte (GWh) | REL (GWh) | REL após as regras (GWh) | parcela do corte (%) |
 |---|---|---|---|---|
 | 2024 | 520 | 53 | 37 | 7,2 |
 | 2025 | 1345 | 115 | 100 | 7,5 |
@@ -228,7 +228,7 @@ Pergunta: quanto o corte seria inflado se toda diferença entre referência e ge
 
 [SQL](consultas/10_diferenca_sem_ordem.sql)
 
-| ano | corte_oficial_twh | diferenca_sem_ordem_twh | inflaria_em_pct |
+| ano | corte oficial (TWh) | diferença sem ordem (TWh) | inflaria em (%) |
 |---|---|---|---|
 | 2024 | 0,5 | 0,1 | 23,1 |
 | 2025 | 1,3 | 0,2 | 17,2 |
@@ -236,28 +236,46 @@ Pergunta: quanto o corte seria inflado se toda diferença entre referência e ge
 
 ## 11 receita da bateria
 
-Pergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias. O investimento máximo supõe juros de 10% ao ano e 15 anos de vida, antes da operação.
+Pergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias. O investimento máximo supõe juros de 10% ao ano, 15 anos de vida e operação de 4% do investimento ao ano, já com a reposição de capacidade.
 
 [Código](bateria.py)
 
-| ano | dias_avaliados | dias_com_sobra_pct | ciclos_por_ano | preco_de_venda | receita_regra_rs_mil_por_mw | receita_otima_rs_mil_por_mw | investimento_maximo_rs_por_kwh |
+| ano | dias avaliados | dias com sobra (%) | ciclos por ano | preço de venda (R$/MWh) | receita regra (R$ mil por MW) | receita ótima (R$ mil por MW) | investimento máximo (R$ por kWh) |
 |---|---|---|---|---|---|---|---|
-| 2024 | 12 | 33,3 | 94 | 162 | 61 | 82 | 116 |
-| 2025 | 12 | 66,7 | 229 | 240 | 220 | 278 | 418 |
-| 2026 | 12 | 58,3 | 213 | 229 | 195 | 230 | 370 |
+| 2024 | 12 | 33,3 | 94 | 162 | 61 | 82 | 89 |
+| 2025 | 12 | 66,7 | 229 | 240 | 220 | 278 | 321 |
+| 2026 | 12 | 58,3 | 213 | 229 | 195 | 230 | 284 |
 
 Quanto pagar depende dos anos que se espera repetir. Investimento máximo em R$ por kWh, com três taxas de juros:
 
-| cenario | receita_rs_mil_por_mw | rs_por_kwh_juros_8 | rs_por_kwh_juros_10 | rs_por_kwh_juros_12 |
-|---|---|---|---|---|
-| todo ano como 2024 | 61 | 131 | 116 | 104 |
-| média de 2024 a 2026 | 159 | 339 | 302 | 270 |
-| média de 2025 e 2026 | 207 | 444 | 394 | 353 |
-| todo ano como 2026 | 195 | 417 | 370 | 331 |
+| cenário | receita (R$ mil por MW) | com juros de 8% | com juros de 10% | com juros de 12% | sem operação, juros de 10% |
+|---|---|---|---|---|---|
+| todo ano como 2024 | 61 | 97 | 89 | 82 | 116 |
+| média de 2024 a 2026 | 159 | 253 | 231 | 212 | 302 |
+| média de 2025 e 2026 | 207 | 330 | 302 | 277 | 394 |
+| todo ano como 2026 | 195 | 310 | 284 | 260 | 370 |
+
+E com outros custos? Mesma receita média, juros de 10%:
+
+| hipótese | investimento máximo (R$ por kWh) |
+|---|---|
+| sem operação nem desgaste | 302 |
+| operação de 2,5% ao ano | 253 |
+| operação de 4% ao ano (usada) | 231 |
+| operação de 2% e desgaste de 2% ao ano | 236 |
+| operação de 4% e desgaste de 2% ao ano | 209 |
+
+A receita depende de poucos dias?
+
+| ano | dias com receita | receita dos 10% melhores dias (%) |
+|---|---|---|
+| 2024 | 4 | 81 |
+| 2025 | 8 | 20 |
+| 2026 | 7 | 26 |
 
 E se a venda começasse em outra hora? Receita da regra fixa em R$ mil por MW:
 
-| venda_a_partir_de | rs_mil_por_mw_2024 | rs_mil_por_mw_2025 | rs_mil_por_mw_2026 |
+| venda a partir de | 2024 (R$ mil por MW) | 2025 (R$ mil por MW) | 2026 (R$ mil por MW) |
 |---|---|---|---|
 | 17h | 61 | 224 | 194 |
 | 17h30 | 61 | 222 | 196 |
@@ -271,7 +289,7 @@ Pergunta: quantos GW de bateria seriam necessários para acabar com a sobra do N
 
 [Código](bateria.py)
 
-| potencia_gw | sobra_aproveitada_pct | entregue_twh | ciclos_por_ano |
+| potência (GW) | sobra aproveitada (%) | entregue (TWh) | ciclos por ano |
 |---|---|---|---|
 | 1 | 5,2 | 0,03 | 213 |
 | 2 | 10,4 | 0,06 | 213 |

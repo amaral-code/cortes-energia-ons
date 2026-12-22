@@ -12,6 +12,7 @@ from decimal import Decimal
 
 import banco
 import bateria
+from titulos import titulo
 
 
 def cabecalho(sql: str) -> str:
@@ -32,7 +33,7 @@ def formatar(valor) -> str:
 
 
 def tabela(colunas: list[str], linhas: list[tuple]) -> str:
-    saida = ["| " + " | ".join(colunas) + " |", "|" + "---|" * len(colunas)]
+    saida = ["| " + " | ".join(titulo(c) for c in colunas) + " |", "|" + "---|" * len(colunas)]
     saida += ["| " + " | ".join(formatar(v) for v in linha) + " |" for linha in linhas]
     return "\n".join(saida)
 
@@ -64,10 +65,14 @@ def gerar(amostra: bool) -> str:
         )
     partes.append(
         "## 11 receita da bateria\n\nPergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano "
-        "só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias. O investimento máximo supõe juros de 10% ao ano e 15 anos de vida, antes da operação.\n\n"
+        "só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias. O investimento máximo supõe juros de 10% ao ano, 15 anos de vida e operação de 4% do investimento ao ano, já com a reposição de capacidade.\n\n"
         "[Código](bateria.py)\n\n" + de_pandas(bateria.receita_por_ano(con))
         + "\n\nQuanto pagar depende dos anos que se espera repetir. Investimento máximo em R$ por kWh, com três taxas de juros:\n\n"
         + de_pandas(bateria.cenarios(con))
+        + "\n\nE com outros custos? Mesma receita média, juros de 10%:\n\n"
+        + de_pandas(bateria.custos(con))
+        + "\n\nA receita depende de poucos dias?\n\n"
+        + de_pandas(bateria.concentracao(con))
         + "\n\nE se a venda começasse em outra hora? Receita da regra fixa em R$ mil por MW:\n\n"
         + de_pandas(bateria.horario_de_venda(con))
     )

@@ -7,4 +7,4 @@ select = ["E", "F", "I", "B", "UP"]
 ignore = ["E501", "B905"]
 
 [lint.isort]
-known-first-party = ["banco", "bateria", "responder", "figuras", "ons", "amostra"]
+known-first-party = ["banco", "bateria", "responder", "titulos", "figuras", "ons", "amostra"]
