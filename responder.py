@@ -38,7 +38,7 @@ def tabela(colunas: list[str], linhas: list[tuple]) -> str:
 
 
 def de_pandas(df) -> str:
-    return tabela(list(df.columns), [tuple(v.item() for v in linha) for linha in df.to_records(index=False)])
+    return tabela(list(df.columns), [tuple(getattr(v, "item", lambda v=v: v)() for v in linha) for linha in df.to_records(index=False)])
 
 
 def gerar(amostra: bool) -> str:
@@ -66,6 +66,10 @@ def gerar(amostra: bool) -> str:
         "## 11 receita da bateria\n\nPergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano "
         "só com energia que seria cortada? Valores em R$ mil por MW, levados para 365 dias. O investimento máximo supõe juros de 10% ao ano e 15 anos de vida, antes da operação.\n\n"
         "[Código](bateria.py)\n\n" + de_pandas(bateria.receita_por_ano(con))
+        + "\n\nQuanto pagar depende dos anos que se espera repetir. Investimento máximo em R$ por kWh, com três taxas de juros:\n\n"
+        + de_pandas(bateria.cenarios(con))
+        + "\n\nE se a venda começasse em outra hora? Receita da regra fixa em R$ mil por MW:\n\n"
+        + de_pandas(bateria.horario_de_venda(con))
     )
     partes.append(
         "## 12 saturação\n\nPergunta: quantos GW de bateria seriam necessários para acabar com a sobra do "

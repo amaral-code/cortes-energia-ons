@@ -245,6 +245,25 @@ Pergunta: quanto 1 MW de bateria de 4 horas no Nordeste ganharia por ano só com
 | 2025 | 364 | 63,7 | 228 | 242 | 221 | 293 | 420 |
 | 2026 | 349 | 84,2 | 302 | 247 | 299 | 348 | 568 |
 
+Quanto pagar depende dos anos que se espera repetir. Investimento máximo em R$ por kWh, com três taxas de juros:
+
+| cenario | receita_rs_mil_por_mw | rs_por_kwh_juros_8 | rs_por_kwh_juros_10 | rs_por_kwh_juros_12 |
+|---|---|---|---|---|
+| todo ano como 2024 | 35 | 75 | 67 | 60 |
+| média de 2024 a 2026 | 185 | 395 | 351 | 315 |
+| média de 2025 e 2026 | 260 | 556 | 494 | 442 |
+| todo ano como 2026 | 299 | 639 | 568 | 508 |
+
+E se a venda começasse em outra hora? Receita da regra fixa em R$ mil por MW:
+
+| venda_a_partir_de | rs_mil_por_mw_2024 | rs_mil_por_mw_2025 | rs_mil_por_mw_2026 |
+|---|---|---|---|
+| 17h | 35 | 224 | 299 |
+| 17h30 | 35 | 223 | 301 |
+| 18h | 35 | 221 | 299 |
+| 18h30 | 35 | 218 | 282 |
+| 19h | 34 | 215 | 259 |
+
 ## 12 saturação
 
 Pergunta: quantos GW de bateria seriam necessários para acabar com a sobra do Nordeste em 2026?
